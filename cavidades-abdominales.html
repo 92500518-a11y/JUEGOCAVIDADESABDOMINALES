@@ -179,13 +179,13 @@
           <figure>
             <svg viewBox="0 0 300 260" role="img" aria-labelledby="frontTitle frontDesc">
               <title id="frontTitle">Mapa interactivo de las nueve regiones abdominales</title>
-              <desc id="frontDesc">Vista frontal con las nueve regiones: hipocondrios, epigastrio, flancos, región umbilical y fosas ilíacas con hipogastrio.</desc>
+              <desc id="frontDesc">Vista frontal con las nueve regiones: hipocondrios, epigastrio, flancos, mesogastrio y fosas ilíacas con hipogastrio.</desc>
               <path class="body-shape" d="M37 24 Q150 4 263 24 L273 45 L263 226 Q150 250 37 226 L27 45 Z"/>
               <rect class="grid-cell" x="42" y="43" width="72" height="57" data-region="hipocondrio-derecho" tabindex="0" role="button" aria-label="Explorar hipocondrio derecho"/>
               <rect class="grid-cell" x="114" y="43" width="72" height="57" data-region="epigastrio" tabindex="0" role="button" aria-label="Explorar epigastrio"/>
               <rect class="grid-cell" x="186" y="43" width="72" height="57" data-region="hipocondrio-izquierdo" tabindex="0" role="button" aria-label="Explorar hipocondrio izquierdo"/>
               <rect class="grid-cell" x="42" y="100" width="72" height="57" data-region="flanco-derecho" tabindex="0" role="button" aria-label="Explorar flanco derecho"/>
-              <rect class="grid-cell" x="114" y="100" width="72" height="57" data-region="umbilical" tabindex="0" role="button" aria-label="Explorar región umbilical"/>
+              <rect class="grid-cell" x="114" y="100" width="72" height="57" data-region="mesogastrio" tabindex="0" role="button" aria-label="Explorar mesogastrio"/>
               <rect class="grid-cell" x="186" y="100" width="72" height="57" data-region="flanco-izquierdo" tabindex="0" role="button" aria-label="Explorar flanco izquierdo"/>
               <rect class="grid-cell" x="42" y="157" width="72" height="57" data-region="fosa-iliaca-derecha" tabindex="0" role="button" aria-label="Explorar fosa ilíaca derecha"/>
               <rect class="grid-cell" x="114" y="157" width="72" height="57" data-region="hipogastrio" tabindex="0" role="button" aria-label="Explorar hipogastrio"/>
@@ -195,7 +195,7 @@
                 <text x="150" y="75">Epigastrio</text>
                 <text x="222" y="68"><tspan x="222">Hipocondrio</tspan><tspan x="222" dy="13">izquierdo</tspan></text>
                 <text x="78" y="125">Flanco<tspan x="78" dy="13">derecho</tspan></text>
-                <text x="150" y="125">Región<tspan x="150" dy="13">umbilical</tspan></text>
+                <text x="150" y="132">Mesogastrio</text>
                 <text x="222" y="125">Flanco<tspan x="222" dy="13">izquierdo</tspan></text>
                 <text x="78" y="181"><tspan x="78">Fosa ilíaca</tspan><tspan x="78" dy="13">derecha</tspan></text>
                 <text x="150" y="182">Hipogastrio</text>
@@ -229,7 +229,7 @@
           <button type="button" data-select="epigastrio" aria-pressed="false">Epigastrio</button>
           <button type="button" data-select="hipocondrio-izquierdo" aria-pressed="false">Hipocondrio izquierdo</button>
           <button type="button" data-select="flanco-derecho" aria-pressed="false">Flanco derecho</button>
-          <button type="button" data-select="umbilical" aria-pressed="false">Región umbilical</button>
+          <button type="button" data-select="mesogastrio" aria-pressed="false">Mesogastrio</button>
           <button type="button" data-select="flanco-izquierdo" aria-pressed="false">Flanco izquierdo</button>
           <button type="button" data-select="fosa-iliaca-derecha" aria-pressed="false">Fosa ilíaca derecha</button>
           <button type="button" data-select="hipogastrio" aria-pressed="false">Hipogastrio</button>
@@ -290,8 +290,8 @@
         organs: "Porción media del riñón derecho, colon ascendente, asas del intestino delgado y uréter derecho.",
         clinical: "El dolor puede relacionarse con cólico renal, infecciones urinarias o alteraciones del colon."
       },
-      umbilical: {
-        name: "Región umbilical o mesogastrio",
+      mesogastrio: {
+        name: "Mesogastrio",
         location: "Parte central del abdomen, alrededor del ombligo.",
         organs: "Asas del yeyuno y del íleon, parte del duodeno, colon transverso, parte del páncreas y aorta abdominal.",
         clinical: "El dolor puede aparecer en gastroenteritis, obstrucción intestinal o al inicio de una apendicitis."
@@ -323,9 +323,9 @@
     };
 
     const questions = [
-      { text: "¿Qué región se encuentra en la parte superior central, entre ambos hipocondrios?", options: ["Epigastrio", "Hipogastrio", "Región umbilical"], answer: 0, explanation: "El epigastrio es la región superior central del abdomen." },
+      { text: "¿Qué región se encuentra en la parte superior central, entre ambos hipocondrios?", options: ["Epigastrio", "Hipogastrio", "Mesogastrio"], answer: 0, explanation: "El epigastrio es la región superior central del abdomen." },
       { text: "¿En cuál región se localiza el apéndice y se encuentra el punto de McBurney?", options: ["Fosa ilíaca izquierda", "Fosa ilíaca derecha", "Hipocondrio derecho"], answer: 1, explanation: "El apéndice se proyecta en la fosa ilíaca derecha; el punto de McBurney es una referencia clínica de esta zona." },
-      { text: "¿Cómo se llama la región inferior y central del abdomen, situada por encima del pubis?", options: ["Flanco derecho", "Hipogastrio", "Epigastrio"], answer: 1, explanation: "El hipogastrio es la región inferior y central del abdomen, por encima del pubis." },
+      { text: "¿Cómo se llama la región central que rodea el ombligo?", options: ["Flanco", "Epigastrio", "Mesogastrio"], answer: 2, explanation: "El mesogastrio es la región central del abdomen alrededor del ombligo." },
       { text: "¿Qué dos líneas horizontales completan la división clásica en nueve regiones?", options: ["Subcostal e intertubercular", "Medioclaviculares y axilares", "Esternal y púbica"], answer: 0, explanation: "La línea subcostal pasa bajo las costillas y la intertubercular se traza cerca de las crestas ilíacas." },
       { text: "¿Qué órgano se asocia principalmente con el hipocondrio izquierdo?", options: ["Bazo", "Vejiga urinaria", "Apéndice"], answer: 0, explanation: "El bazo se proyecta principalmente en el hipocondrio izquierdo." },
       { text: "¿En qué región se proyecta principalmente el estómago?", options: ["Epigastrio", "Hipogastrio", "Fosa ilíaca derecha"], answer: 0, explanation: "El estómago se proyecta principalmente en el epigastrio, aunque también puede ocupar zonas vecinas." },
